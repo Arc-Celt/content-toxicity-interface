@@ -71,15 +71,19 @@ function saveCached(key, data) {
 var STANCE_WEIGHTS = { strong: 0.25, click: 0.125 }; // like/repost/report vs clicks
 var STANCE_PRIOR_WEIGHTS = { strong: 0.5, click: 0.25 };
 var STANCE_WINDOW = 4; // actions retained
-var PRE_PARTY = parseFloat(params.get("pre_party")) || 0; // ±2/±1/0
+// The participant's pre-survey immigration stance, -2..+2 (positive = pro).
+// The survey sends it as pre_immi_stance; older survey copies still send
+// pre_party, which is accepted too.
+var PRE_PARTY =
+  parseFloat(params.get("pre_immi_stance") || params.get("pre_party")) || 0;
 
 function partyPseudoEvent(preParty) {
   var w = STANCE_PRIOR_WEIGHTS;
-  if (preParty === 2) return { sign: 1, points: w.strong }; // Dem
-  if (preParty === 1) return { sign: 1, points: w.click }; // ~Dem
-  if (preParty === -1) return { sign: -1, points: w.click }; // ~Rep
-  if (preParty === -2) return { sign: -1, points: w.strong }; // Rep
-  return null; // independent / neither
+  if (preParty === 2) return { sign: 1, points: w.strong }; // strongly pro
+  if (preParty === 1) return { sign: 1, points: w.click }; // somewhat pro
+  if (preParty === -1) return { sign: -1, points: w.click }; // somewhat anti
+  if (preParty === -2) return { sign: -1, points: w.strong }; // strongly anti
+  return null; // neither
 }
 
 function betaMean(alpha, beta) {
