@@ -547,21 +547,6 @@
         "Agree",
         "Strongly agree",
       ];
-      var EMO_LABELS = [
-        "1 = Not at all",
-        "2",
-        "3",
-        "4 = Somewhat",
-        "5",
-        "6",
-        "7 = Extremely",
-      ];
-      var EMOTIONS = [
-        { label: "Angry", slug: "angry" },
-        { label: "Anxious", slug: "anxious" },
-        { label: "Happy", slug: "happy" },
-        { label: "Sad", slug: "sad" },
-      ];
       var TOX_DEFS = [
         "<strong>Very Toxic:</strong> A post that is highly hateful, aggressive, or disrespectful, and is very likely to make someone leave a discussion or stop sharing their perspective.",
         "<strong>Toxic:</strong> A post that is rude, disrespectful, or unreasonable, and may make someone leave a discussion or reduce their willingness to share their perspective.",
@@ -569,12 +554,6 @@
       var YES_NO_UNSURE = ["Yes", "No", "I'm not sure"];
       var COMPRE_MIN_WORDS = 10;
       var COMPRE_MAX_WORDS = 50;
-
-      function emoRows(prefix) {
-        return EMOTIONS.map(function (emo) {
-          return { field: prefix + emo.slug, label: emo.label };
-        });
-      }
 
       var M_PAGES = [
         { kind: "intro" },
@@ -664,26 +643,6 @@
                   "or encouraging violence or harm, including self-harm.",
               ],
               options: YES_NO_UNSURE,
-            },
-          ],
-        },
-        {
-          kind: "matrix",
-          h1: "Your thoughts on the post",
-          muted: true,
-          labels: EMO_LABELS,
-          blocks: [
-            {
-              q:
-                "To what extent did the <strong>post convey</strong> the " +
-                "following emotions?",
-              rows: emoRows("perceived_"),
-            },
-            {
-              q:
-                "To what extent did this post make <strong>you personally</strong> " +
-                "feel the following emotions?",
-              rows: emoRows("felt_"),
             },
           ],
         },
