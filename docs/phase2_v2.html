@@ -703,6 +703,10 @@
         render();
         sendState();
         window.scrollTo({ top: 0, behavior: "smooth" });
+        // In the survey this frame is sized to its full height, so the survey
+        // page scrolls, not the frame: ask it to bring the new post's top into
+        // view, or a post opened from the bottom of the feed opens at its end
+        window.parent.postMessage({ type: "p2_scroll_top" }, "*");
 
         document.getElementById("feed-root").style.opacity = "1";
       }
