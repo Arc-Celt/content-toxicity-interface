@@ -357,6 +357,38 @@ function renderComments() {
     visibleCount < allComments.length ? "block" : "none";
 }
 
+// ---- COMMENT ORDER (main stimuli) ----
+// Curated main-stimulus comments have ids ending in _dNN (disagrees with the
+// post's immigration stance) or _aNN (agrees). For those items the order is
+// randomized per participant: one random disagreeing comment takes a random
+// one of the INITIAL_COMMENTS default slots, the other default slot gets an
+// agreeing comment, and everything else is shuffled into the later slots
+function arrangeComments(rows) {
+  var dis = rows.filter(function (c) {
+    return /_d\d+$/.test(c.id);
+  });
+  var agr = rows.filter(function (c) {
+    return /_a\d+$/.test(c.id);
+  });
+  if (!dis.length || !agr.length || dis.length + agr.length !== rows.length) {
+    return rows;
+  }
+  shuffle(dis);
+  shuffle(agr);
+  var head = [dis.shift(), agr.shift()];
+  if (Math.random() < 0.5) head.reverse();
+  var ordered = head.concat(shuffle(dis.concat(agr)));
+  logEvent(
+    "comment_order",
+    ordered
+      .map(function (c) {
+        return c.id;
+      })
+      .join(","),
+  );
+  return ordered;
+}
+
 // ---- BUILD COMMENT ----
 function buildComment(c) {
   var st = commentStates[c.id];

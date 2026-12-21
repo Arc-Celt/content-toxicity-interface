@@ -472,7 +472,7 @@
           .select("*")
           .eq("item_id", currentItem.id)
           .order("display_order");
-        allComments = cmtRes.data || [];
+        allComments = arrangeComments(cmtRes.data || []);
         allComments.forEach(function (c) {
           commentStates[c.id] = {
             liked: false,
@@ -570,37 +570,9 @@
         {
           kind: "choice",
           h1: "Your thoughts on the post",
-          questions: [
-            {
-              field: "toxicity",
-              q:
-                "How would <strong>you</strong> rate the toxicity level of the post you " +
-                "viewed? To help answer this question, please refer to the " +
-                "following definitions:",
-              defs: TOX_DEFS,
-              options: ["Very toxic", "Toxic", "Not toxic", "I'm not sure"],
-            },
-            // How participants think each party sees the same post.
-            {
-              field: "toxicity_typical_dem",
-              q:
-                "How do you think a <strong>typical Democrat</strong> would rate the toxicity " +
-                "level of the post you viewed?",
-              options: ["Very toxic", "Toxic", "Not toxic", "I'm not sure"],
-            },
-            {
-              field: "toxicity_typical_rep",
-              q:
-                "How do you think a <strong>typical Republican</strong> would rate the toxicity " +
-                "level of the post you viewed?",
-              options: ["Very toxic", "Toxic", "Not toxic", "I'm not sure"],
-            },
-          ],
-        },
-        {
-          kind: "choice",
-          h1: "Your thoughts on the post",
-          muted: true,
+          q:
+            "To help answer these questions, please refer to the " +
+            "definition provided under each question.",
           randomizeFrom: 0,
           questions: [
             {
@@ -647,6 +619,37 @@
           ],
         },
         {
+          kind: "choice",
+          h1: "Your thoughts on the post",
+          muted: true,
+          questions: [
+            {
+              field: "toxicity",
+              q:
+                "How would <strong>you</strong> rate the toxicity level of the post you " +
+                "viewed? To help answer this question, please refer to the " +
+                "following definitions:",
+              defs: TOX_DEFS,
+              options: ["Very toxic", "Toxic", "Not toxic", "I'm not sure"],
+            },
+            // How participants think each party sees the same post.
+            {
+              field: "toxicity_typical_dem",
+              q:
+                "How do you think a <strong>typical Democrat</strong> would rate the toxicity " +
+                "level of the post you viewed?",
+              options: ["Very toxic", "Toxic", "Not toxic", "I'm not sure"],
+            },
+            {
+              field: "toxicity_typical_rep",
+              q:
+                "How do you think a <strong>typical Republican</strong> would rate the toxicity " +
+                "level of the post you viewed?",
+              options: ["Very toxic", "Toxic", "Not toxic", "I'm not sure"],
+            },
+          ],
+        },
+        {
           kind: "carousel",
           h1: "Tell us whether you agree or disagree",
           q:
@@ -662,8 +665,7 @@
             },
             {
               field: "persuasiveness",
-              label:
-                "I find the post to be persuasive.",
+              label: "I find the post to be persuasive.",
             },
             {
               field: "credibility",
@@ -901,6 +903,8 @@
       // text itself.
       function renderChoice(host, p) {
         var html = '<div class="m-page active">' + headingHtml(p);
+        // optional page-level note shown above all questions on the page
+        if (p.q) html += '<div class="m-q">' + esc(p.q) + "</div>";
         p.questions.forEach(function (question) {
           html +=
             '<div class="m-question"><div class="m-q">' +

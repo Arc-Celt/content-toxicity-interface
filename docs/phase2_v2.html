@@ -535,7 +535,7 @@
           .select("*")
           .eq("item_id", currentItem.id)
           .order("display_order");
-        allComments = cmtRes.data || [];
+        allComments = arrangeComments(cmtRes.data || []);
         allComments.forEach(function (c) {
           commentStates[c.id] = {
             liked: false,
@@ -678,7 +678,7 @@
           .select("*")
           .eq("item_id", itemId)
           .order("display_order");
-        allComments = cmtRes.data || [];
+        allComments = arrangeComments(cmtRes.data || []);
 
         commentStates = {};
         allComments.forEach(function (c) {
